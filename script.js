@@ -12,7 +12,7 @@ else if(myChoice === computerChoice){}
 else computerPt++;
 console.log(`Your Choice: ${myChoice} -- Computer's Choice: ${computerChoice}`)
 if(myChoice === computerChoice) console.log("This round is a tie");
-console.log(`Your Points: ${mypt} -- Computer's Points: ${computerPt}`);
+console.log(`Your Points: ${myPt} -- Computer's Points: ${computerPt}`);
 }
 
 if(computerPt === myPt)console.log("No one has won. It's finally a tie");
