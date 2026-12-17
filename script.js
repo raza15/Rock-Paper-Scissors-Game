@@ -1,20 +1,40 @@
-const options = ["rock", "paper", "scissors"];
-let myChoice = "";
-let computerChoice = "";
+const moves = ["rock", "paper", "scissors"];
+let comMove = "";
 let computerPt = 0;
 let myPt = 0;
-for (let i=1; i <=5; i++){
-myChoice = prompt("Your Choice: ");
-computerChoice = options[Math.floor(Math.random()*3)];
-console.log(`Attempt: ${i}`);
-if((myChoice === "paper" && computerChoice === "rock") || (myChoice === "scissors" && computerChoice === "paper") || (myChoice === "rock" && computerChoice === "scissors"))myPt++;
-else if(myChoice === computerChoice){}
-else computerPt++;
-console.log(`Your Choice: ${myChoice} -- Computer's Choice: ${computerChoice}`)
-if(myChoice === computerChoice) console.log("This round is a tie");
-console.log(`Your Points: ${myPt} -- Computer's Points: ${computerPt}`);
+let ties = 0;
+
+function capitalize(str) {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+let result = (move) =>  {return `You choose: <strong>${capitalize(move)}</strong> -- Computer choose: <strong>${capitalize(comMove)}</strong>`};
+let outputBoxes = document.getElementsByClassName('output-box');
+let final = document.getElementsByClassName('final');
+let gamePlay = (move) => {
+comMove = moves[Math.floor(Math.random()*3)];
+
+if(move === comMove){ties++;;
+outputBoxes[0].innerHTML = result(move);
+outputBoxes[1].innerHTML = `<p style = 'color:skyblue'>🤝It's a tie this time.</p>`
+}
+else if((move === "paper" && comMove === "rock") || (move === "scissors" && comMove === "paper") || (move === "rock" && comMove === "scissors")) {myPt++;
+outputBoxes[0].innerHTML = result(move);
+outputBoxes[1].innerHTML = `<p style = 'color:lime'>🎉You won in this round.🎉</p>`;
+}
+else {computerPt++;
+outputBoxes[0].innerHTML = result(move);
+outputBoxes[1].innerHTML = `<p style = 'color:red'>💀You lost in this round.💀</p>`;
 }
 
-if(computerPt === myPt)console.log("No one has won. It's finally a tie");
-else if(computerPt > myPt)console.log("Sorry You Lost the Game. Computer has won.");
-else if(myPt > computerPt)console.log("Congratulations! Hurrah! you won.");
+final[0].innerHTML = `Wins: <b>${myPt}</b> | Losses: <b>${computerPt}</b> | Ties: <b>${ties}</b>`;
+}
+function resetGame(){
+computerPt = 0;
+myPt = 0;
+ties = 0;
+outputBoxes[0].innerHTML = ''
+outputBoxes[1].innerHTML = '';
+final[0].innerHTML = "Wins: -- | Losses: -- | Ties: --";
+
+}
